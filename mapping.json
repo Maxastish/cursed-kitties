@@ -1,0 +1,628 @@
+{
+  "_help": [
+    "Привязка картинок мода к текстурам игры. Значения подобраны по сканированию текстур версии игры на декабрь 2026 года.",
+    "rect: [x, y, ширина, высота] в пикселях от левого верхнего угла текстуры.",
+    "rotate: поворот картинки по часовой стрелке в градусах.",
+    "Плейсхолдеры: {tarot_set} = classic, costume или newyear; {style_<предмет>} = A, B, C или D (предметы: tarot, ouija, summon, mirror, voodoo, paw, music); {season} = regular или newyear."
+  ],
+  "slots": [
+    {
+      "id": "tarot",
+      "title": "Карты Таро",
+      "group": "tarot",
+      "file": "sharedassets2.assets",
+      "texture": "Tarot cards_Tarot Cards_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/00_fool.jpg",
+          "rect": [
+            333,
+            1646,
+            666,
+            343
+          ],
+          "rotate": 90,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/02_high_priestess.jpg",
+          "rect": [
+            39,
+            791,
+            343,
+            666
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/09_hermit.jpg",
+          "rect": [
+            469,
+            62,
+            348,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/10_wheel_of_fortune.jpg",
+          "rect": [
+            435,
+            790,
+            667,
+            343
+          ],
+          "rotate": 90,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/12_hanged_man.jpg",
+          "rect": [
+            1550,
+            790,
+            347,
+            668
+          ],
+          "rotate": 180,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/13_death.jpg",
+          "rect": [
+            75,
+            72,
+            343,
+            667
+          ],
+          "rotate": 180,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/15_devil.jpg",
+          "rect": [
+            1661,
+            67,
+            344,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/16_tower.jpg",
+          "rect": [
+            867,
+            70,
+            344,
+            667
+          ],
+          "rotate": 180,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/18_moon.jpg",
+          "rect": [
+            1265,
+            67,
+            343,
+            668
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/19_sun.jpg",
+          "rect": [
+            1152,
+            789,
+            347,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/back/{season}/{style_tarot}.jpg",
+          "rect": [
+            1064,
+            1590,
+            812,
+            442
+          ],
+          "rotate": 90,
+          "fit": "cover",
+          "mode": "replace"
+        }
+      ]
+    },
+    {
+      "id": "tarot_dud",
+      "title": "Карты Таро (запасной набор)",
+      "group": "tarot",
+      "file": "sharedassets2.assets",
+      "texture": "Tarot cards_Tarot Cards dud_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/00_fool.jpg",
+          "rect": [
+            333,
+            1646,
+            666,
+            343
+          ],
+          "rotate": 90,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/02_high_priestess.jpg",
+          "rect": [
+            39,
+            791,
+            343,
+            666
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/09_hermit.jpg",
+          "rect": [
+            469,
+            62,
+            348,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/10_wheel_of_fortune.jpg",
+          "rect": [
+            435,
+            790,
+            667,
+            343
+          ],
+          "rotate": 90,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/back/{season}/{style_tarot}.jpg",
+          "rect": [
+            1527,
+            763,
+            389,
+            715
+          ],
+          "rotate": 180,
+          "fit": "cover",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/13_death.jpg",
+          "rect": [
+            75,
+            72,
+            343,
+            667
+          ],
+          "rotate": 180,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/15_devil.jpg",
+          "rect": [
+            1661,
+            67,
+            344,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/16_tower.jpg",
+          "rect": [
+            867,
+            70,
+            344,
+            667
+          ],
+          "rotate": 180,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/18_moon.jpg",
+          "rect": [
+            1265,
+            67,
+            343,
+            668
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/{tarot_set}/{style_tarot}/19_sun.jpg",
+          "rect": [
+            1152,
+            789,
+            347,
+            667
+          ],
+          "rotate": 0,
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "tarot/back/{season}/{style_tarot}.jpg",
+          "rect": [
+            1064,
+            1590,
+            812,
+            442
+          ],
+          "rotate": 90,
+          "fit": "cover",
+          "mode": "replace"
+        }
+      ]
+    },
+    {
+      "id": "tarot_normal",
+      "title": "Карты Таро, рельеф",
+      "group": "tarot",
+      "file": "sharedassets2.assets",
+      "texture": "Tarot cards_Tarot Cards_Normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "color": "median"
+        }
+      ]
+    },
+    {
+      "id": "ouija",
+      "title": "Доска Уиджи и планшетка",
+      "group": "ouija",
+      "file": "sharedassets2.assets",
+      "texture": "Ouija Board_Ouija Board_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "place",
+          "image": "ouija/{season}/{style_ouija}/face.jpg",
+          "rect": [
+            190,
+            200,
+            1740,
+            1170
+          ],
+          "fit": "stretch",
+          "mode": "replace"
+        },
+        {
+          "op": "place",
+          "image": "ouija/{season}/{style_ouija}/planchette.png",
+          "rect": [
+            600,
+            1340,
+            1050,
+            500
+          ],
+          "fit": "stretch"
+        }
+      ]
+    },
+    {
+      "id": "ouija_normal",
+      "title": "Доска Уиджи, рельеф",
+      "group": "ouija",
+      "file": "sharedassets2.assets",
+      "texture": "Ouija Board_Ouija Board_Normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "color": "median",
+          "rects": [
+            [
+              190,
+              200,
+              1740,
+              1170
+            ],
+            [
+              663,
+              1369,
+              929,
+              420
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ouija_broken",
+      "title": "Сломанная доска Уиджи",
+      "group": "ouija",
+      "file": "sharedassets4.assets",
+      "texture": "Broken Ouija_Ouija Board Broken_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "place",
+          "image": "ouija/{season}/{style_ouija}/face.jpg",
+          "rect": [
+            190,
+            200,
+            1740,
+            1170
+          ],
+          "fit": "stretch",
+          "mode": "replace"
+        }
+      ]
+    },
+    {
+      "id": "ouija_broken_normal",
+      "title": "Сломанная доска Уиджи, рельеф",
+      "group": "ouija",
+      "file": "sharedassets4.assets",
+      "texture": "Broken Ouija_Ouija Board Broken_Normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "color": "median",
+          "rects": [
+            [
+              190,
+              200,
+              1740,
+              1170
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summon",
+      "title": "Круг призыва",
+      "group": "summon",
+      "file": "sharedassets4.assets",
+      "texture": "Summon Circle_Summon circle_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "color": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "place",
+          "image": "summon/{season}/{style_summon}.png",
+          "fit": "contain",
+          "mode": "replace"
+        }
+      ]
+    },
+    {
+      "id": "summon_normal",
+      "title": "Круг призыва, рельеф",
+      "group": "summon",
+      "file": "sharedassets4.assets",
+      "texture": "Summon Circle_Summon circle_Normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "color": "median"
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "title": "Проклятое зеркало",
+      "group": "items3d",
+      "file": "sharedassets2.assets",
+      "texture": "Mirror_Mirror_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "recolor",
+          "field": "items3d/mirror/{style_mirror}_field1.png",
+          "detail": 1.0
+        },
+        {
+          "op": "recolor",
+          "field": "items3d/mirror/{style_mirror}_field2.png",
+          "detail": 0.5
+        },
+        {
+          "op": "place",
+          "image": "items3d/mirror/{season}/{style_mirror}_overlay.png",
+          "fit": "stretch"
+        }
+      ]
+    },
+    {
+      "id": "voodoo",
+      "title": "Кукла вуду",
+      "group": "items3d",
+      "file": "sharedassets2.assets",
+      "texture": "Tortured Voodoo Doll_Tortured Voodoo Doll_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "recolor",
+          "field": "items3d/voodoo/{style_voodoo}_field1.png",
+          "detail": 1.0
+        },
+        {
+          "op": "place",
+          "image": "items3d/voodoo/{season}/{style_voodoo}_overlay.png",
+          "fit": "stretch"
+        }
+      ]
+    },
+    {
+      "id": "paw",
+      "title": "Обезьянья лапа",
+      "group": "items3d",
+      "file": "sharedassets2.assets",
+      "texture": "Monkeys paw_Monkeys paw_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "recolor",
+          "field": "items3d/paw/{style_paw}_field1.png",
+          "detail": 0.9
+        },
+        {
+          "op": "place",
+          "image": "items3d/paw/{season}/{style_paw}_overlay.png",
+          "fit": "stretch"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Музыкальная шкатулка",
+      "group": "items3d",
+      "file": "sharedassets2.assets",
+      "texture": "Music Box_Music Box_AlbedoTransparency",
+      "size": [
+        2048,
+        2048
+      ],
+      "keep_alpha": true,
+      "ops": [
+        {
+          "op": "recolor",
+          "field": "items3d/music/{style_music}_field1.png",
+          "detail": 1.1
+        },
+        {
+          "op": "recolor",
+          "field": "items3d/music/{style_music}_field2.png",
+          "detail": 0.6
+        },
+        {
+          "op": "place",
+          "image": "items3d/music/{season}/{style_music}_overlay.png",
+          "fit": "stretch"
+        }
+      ]
+    },
+    {
+      "id": "mirror_crack",
+      "title": "Трещины на зеркале",
+      "group": "items3d",
+      "file": "globalgamemanagers.assets",
+      "texture": "Mirror_Mirror Glass Crack_Emission",
+      "size": [
+        2048,
+        2048
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "image": "items3d/mirror/{season}/{style_mirror}_crack.png",
+          "fit": "stretch",
+          "mode": "replace"
+        }
+      ]
+    }
+  ]
+}

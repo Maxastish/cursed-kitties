@@ -1,0 +1,15 @@
+# Local data created by the installer
+backup/
+scan/
+preview/
+runtime/
+.venv/
+settings.json
+catmod.log
+*.catmod_tmp
+__pycache__/
+
+# Release-only files
+runtime.zip
+textures.zip
+dist/

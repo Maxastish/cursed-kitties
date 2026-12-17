@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not install or looks wrong in the game
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which item looks wrong or which step failed.
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      placeholder: 1.0.1
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version or date of the last game update
+  - type: input
+    id: choice
+    attributes:
+      label: Selected options
+      description: Version (regular or New Year), tarot deck and styles.
+      placeholder: "New Year, Classic deck, all items in style 2"
+  - type: textarea
+    id: log
+    attributes:
+      label: catmod.log
+      description: Attach or paste the catmod.log file from the mod folder.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: In-game screenshots of the problem, if it is visual.
