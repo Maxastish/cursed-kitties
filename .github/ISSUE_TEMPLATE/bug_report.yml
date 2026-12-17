@@ -13,7 +13,7 @@ body:
     id: mod_version
     attributes:
       label: Mod version
-      placeholder: 1.0.1
+      placeholder: 1.0.2
     validations:
       required: true
   - type: input
@@ -24,8 +24,8 @@ body:
     id: choice
     attributes:
       label: Selected options
-      description: Version (regular or New Year), tarot deck and styles.
-      placeholder: "New Year, Classic deck, all items in style 2"
+      description: Version (Standard, Unique Costumes, or New Year Costumes) and styles.
+      placeholder: "New Year Costumes, all items in style 2"
   - type: textarea
     id: log
     attributes:

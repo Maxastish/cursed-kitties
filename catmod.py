@@ -56,6 +56,16 @@ STYLE_BY_NUMBER = {str(i): code for i, code in enumerate(STYLES, 1)}
 NUMBER_BY_STYLE = {code: num for num, code in STYLE_BY_NUMBER.items()}
 ITEMS = {"tarot": "Карты Таро", "ouija": "Доска Уиджи и планшетка", "summon": "Круг призыва", "mirror": "Зеркало",
          "voodoo": "Кукла вуду", "paw": "Обезьянья лапа", "music": "Музыкальная шкатулка"}
+EDITIONS = {
+    "1": ("Стандарт", "regular", "classic"),
+    "2": ("В уникальных костюмах", "regular", "costume"),
+    "3": ("Новогодние костюмы", "newyear", "classic"),
+}
+EDITION_LABELS = {
+    "classic": "Стандарт",
+    "costume": "В уникальных костюмах",
+    "newyear": "Новогодние костюмы",
+}
 
 
 # ---------------------------------------------------------------- utilities
@@ -263,9 +273,15 @@ def make_choice(args, settings: dict) -> dict:
     for key in ITEMS:
         fallback = style if key == "tarot" else (items_style or style)
         styles[key] = explicit.get(key) or fallback or saved.get(key) or settings.get("style") or "A"
-    choice = {"deck": getattr(args, "deck", None) or settings.get("deck", "classic"),
-              "season": getattr(args, "season", None) or settings.get("season", "regular"),
-              "styles": styles}
+    edition = getattr(args, "edition", None)
+    if edition == "newyear":
+        season, deck = "newyear", "classic"
+    elif edition in ("classic", "costume"):
+        season, deck = "regular", edition
+    else:
+        deck = getattr(args, "deck", None) or settings.get("deck", "classic")
+        season = getattr(args, "season", None) or settings.get("season", "regular")
+    choice = {"deck": deck, "season": season, "styles": styles}
     choice["tarot_set"] = "newyear" if choice["season"] == "newyear" else choice["deck"]
     choice.update({f"style_{k}": v for k, v in styles.items()})
     choice["style"], choice["items_style"] = styles["tarot"], styles["ouija"]
@@ -401,7 +417,8 @@ def cmd_apply(args) -> None:
     settings.update({k: choice[k] for k in ("deck", "season", "styles")})
     settings.pop("style", None); settings.pop("items_style", None)
     save_json(SETTINGS_FILE, settings)
-    log(f"\nКолода: {choice['tarot_set']}. Стили: {describe_styles(choice['styles'])}")
+    edition_label = EDITION_LABELS.get(choice["tarot_set"], choice["tarot_set"])
+    log(f"\nВерсия: {edition_label}. Стили: {describe_styles(choice['styles'])}")
 
     slots = active_slots(mapping, choice)
     by_file: dict[str, list[dict]] = {}
@@ -508,13 +525,11 @@ def menu() -> None:
         log("\n=== Кошачий мод для Phasmophobia ===")
         action = ask("Что сделать?", {"1": "Установить мод", "2": "Вернуть оригинальные текстуры",
                                       "3": "Сканировать текстуры игры", "0": "Выход"}, "1")
-        ns = argparse.Namespace(game=None, deck=None, style=None, items_style=None, season=None, styles=None,
-                                item_style=None, keywords=None, all=False, no_export=False)
+        ns = argparse.Namespace(game=None, edition=None, deck=None, style=None, items_style=None, season=None,
+                                styles=None, item_style=None, keywords=None, all=False, no_export=False)
         try:
             if action == "1":
-                ns.season = {"1": "regular", "2": "newyear"}[ask("Версия:", {"1": "Обычная", "2": "Новогодняя"}, "1")]
-                if ns.season == "regular":
-                    ns.deck = {"1": "classic", "2": "costume"}[ask("Колода Таро:", {"1": "Классика", "2": "Котики в образах"}, "1")]
+                _, ns.season, ns.deck = EDITIONS[ask("Версия:", {k: v[0] for k, v in EDITIONS.items()}, "1")]
                 mode = ask("Стили:", {"1": "Один стиль для всех предметов", "2": "Выбрать стиль для каждого предмета"}, "1")
                 if mode == "1":
                     code = STYLE_BY_NUMBER[ask("Стиль:", STYLE_MENU, "1")]
@@ -549,6 +564,8 @@ def main() -> None:
     p_prev = sub.add_parser("preview", help="собрать превью текстур без изменения игры")
     for p in (p_apply, p_prev):
         p.add_argument("--game")
+        p.add_argument("--edition", choices=["classic", "costume", "newyear"],
+                       help="версия: classic (стандарт), costume (в уникальных костюмах), newyear (новогодние костюмы)")
         p.add_argument("--deck", choices=["classic", "costume"])
         p.add_argument("--style", choices=list("ABCD"))
         p.add_argument("--items-style", choices=list("ABCD"))
